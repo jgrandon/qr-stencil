@@ -1,11 +1,27 @@
+'use client'
+import { useState } from 'react'
 import Image from "next/image";
 import styles from "./page.module.css";
+import { QR } from '@/app/qr'
 
 export default function Home() {
+  const [cellSize, setCellSize] = useState(10)
+  const [space, setSpace] = useState(2)
+  const [content, setContent] = useState("dummy text")
+
+  const [qrData, setQrData] = useState({
+    content: 'dummy text',
+    cellSize: 10,
+    space: 2
+  })
   return (
     <div className={styles.page}>
+            <main>
+{/*
       <main className={styles.main}>
-        <Image
+        */}
+   
+      <Image
           className={styles.logo}
           src="/next.svg"
           alt="Next.js logo"
@@ -35,6 +51,35 @@ export default function Home() {
             center.
           </p>
         </div>
+        <div>
+          <label>Content</label>
+          <input value={content} onChange={(event) => setContent(event.target.value)}/>
+        </div>
+        <div>
+          <label>Cell Size</label>
+          <input value={cellSize} onChange={(event) => setCellSize(event.target.value)}/>
+        </div>
+        <div>
+          <label>Space between cells</label>
+          <input value={space} onChange={(event) => setSpace(event.target.value)}/>
+        </div>
+        <div>
+          <button onClick={() => setQrData({content, cellSize, space})}> Generar </button>
+        </div>
+        {/*
+        <div style={{ height: "auto",
+          margin: "0 auto",
+          maxWidth: 400,
+          width: "100%" }}>
+          <QRCode
+          size={256}
+          style={{ height: "auto", maxWidth: "100%", width: "100%" }}
+          value={"holanda que talca"}
+          viewBox={`0 0 256 256`}
+          />
+        </div>
+        */}
+        <QR qrData={qrData}/>
         <div className={styles.ctas}>
           <a
             className={styles.primary}
